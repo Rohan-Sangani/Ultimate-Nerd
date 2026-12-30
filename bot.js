@@ -16,7 +16,7 @@ const client = new Client({
 const token = process.env.token
 const version = packageJson.version
 
-client.on('ready', () => {
+client.on("clientReady", () => {
 	console.log(`Logged in as ${client.user.tag}!`);
 	client.user.setPresence({ activities: [{ name: `Ultimate Nerd ${version}` }], status: 'online'});
 	startReminders(client)

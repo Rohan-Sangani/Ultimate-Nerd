@@ -1,5 +1,6 @@
-import { parse } from 'node-html-parser'
 import storage from 'node-persist'
+
+const netheriteminer = "660917925019910144"
 
 function startAlphaChecking(client) {
     storage.initSync()
@@ -8,29 +9,23 @@ function startAlphaChecking(client) {
 }
 
 async function checkAlpha(client) {
-    const lastLink = await storage.getItem("alpha")
-    const alphaPage = await httpGet("https://hypixel.net/skyblock-alpha/?starter_id=377696&order=post_date&direction=desc")
-    const root = parse(alphaPage)
-    const newestPost = root.querySelector(".structItem-title > a")
-    const newestLink = newestPost.attributes["href"]
+    const status = await httpGet("https://mcapi.us/server/status?ip=alpha.hypixel.net")
+    const maxPlayers = status.players.max
+    if (maxPlayers < 100) return
 
-    if (newestLink !== lastLink) {
-        client.channels.fetch("1062845660581335130")
-            .then(channel => {
-                channel.send(`Alpha: https://hypixel.net${newestLink}`)
+    const storedMax = await storage.getItem("alpha")
+    if (maxPlayers !== storedMax && storedMax < 100) {
+        client.users.fetch(netheriteminer)
+            .then(user => {
+                user.send("Alpha is open!\nCheck for alpha notes [here](https://hypixel.net/skyblock-alpha/?starter_id=377696&last_days=7&order=post_date&direction=desc).")
             })
-
-        console.log(`Found a new alpha post! Would post https://hypixel.net${newestLink}`)
-        await storage.setItem("alpha", newestLink)
-    }
-    else {
-        console.log(`The newest link is not new (${newestLink})`)
+        storage.setItem("alpha", maxPlayers)
     }
 }
 
 async function httpGet(path) {
     const response = await fetch(path)
-    return await response.text()
+    return await response.json()
 }
 
 export { startAlphaChecking }
