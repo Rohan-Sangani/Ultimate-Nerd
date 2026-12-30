@@ -3,6 +3,7 @@ import storage from 'node-persist'
 
 function startAlphaChecking(client) {
     storage.initSync()
+    checkAlpha(client)
     setInterval(checkAlpha, 1000 * 60 * 30, client)
 }
 
@@ -32,4 +33,4 @@ async function httpGet(path) {
     return await response.text()
 }
 
-module.exports = { startAlphaChecking }
+export { startAlphaChecking }

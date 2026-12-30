@@ -42,4 +42,4 @@ function startReminders(client) {
     setInterval(doReminders, 1000 * 60 * checkIntervalMins, client)
 }
 
-module.exports = { startReminders }
+export { startReminders }

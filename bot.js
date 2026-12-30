@@ -2,7 +2,7 @@ import {Client, GatewayIntentBits, InteractionType} from 'discord.js'
 import {startReminders} from './reminders.js'
 import {startAlphaChecking} from './patchnotes.js'
 // const { keepAlive } = require("./api")
-import packageJson from './package.json'
+import packageJson from './package.json' with { type: "json" }
 
 const client = new Client({
 	intents: [
